@@ -1,22 +1,17 @@
 const mongoose = require("mongoose");
 
 const userSchema = new mongoose.Schema({
-  name: String,
-  email: {
-    type: String,
-    required: true,
-    unique: true
-  },
-  password: {
-    type: String,
-    required: true
-  },
-  address: String,
-  phone: String,
-  date: {
-    type: Date,
-    default: Date.now  // automatically sets current date/time
-  }
+  name: { type: String, required: true },
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+  address: { type: String },
+  phone: { type: String },
+  isAdmin: { type: Boolean, default: false }, // <-- top level
+  date: { type: Date, default: Date.now }     // <-- top level
 });
 
 module.exports = mongoose.model("User", userSchema);
+
+
+
+  

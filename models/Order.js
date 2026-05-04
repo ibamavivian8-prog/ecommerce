@@ -1,35 +1,46 @@
 const mongoose = require("mongoose");
 
-const orderSchema = new mongoose.Schema({
-  user: {
-    type: mongoose.Schema.Types.ObjectId,
-    ref: "User",
-    required: true
-  },
-  products: [
-    {
-      product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
-      quantity: { type: Number, default: 1 }
-    }
-  ],
-  totalPrice: {
-    type: Number,
-    required: true
-  },
-  status: {
-    type: String,
-    enum: ["pending", "shipped", "delivered", "cancelled"],
-    default: "pending"
-  },
-  date: {
-    type: Date,
-    default: Date.now
-  }
-});
+const orderSchema = new mongoose.Schema(
+  {
+    user: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
 
-const Order = mongoose.models.Order || mongoose.model("Order", orderSchema);
+    products: [
+      {
+        product: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Product",
+          required: true,
+        },
+        quantity: {
+          type: Number,
+          default: 1,
+          min: 1,
+        },
+      },
+    ],
 
-module.exports = Order;
+    totalPrice: {
+      type: Number,
+      required: true,
+      min: 0,
+    },
+
+    status: {
+      type: String,
+      enum: ["pending", "paid", "shipped", "delivered", "cancelled"],
+      default: "pending",
+    },
+  },
+  { timestamps: true }
+);
+
+module.exports = mongoose.model("Order", orderSchema);
+
+
 
 
 
@@ -42,21 +53,33 @@ const orderSchema = new mongoose.Schema({
     ref: "User",
     required: true
   },
+
   products: [
     {
-      product: { type: mongoose.Schema.Types.ObjectId, ref: "Product" },
-      quantity: { type: Number, default: 1 }
+      product: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Product",
+        required: true
+      },
+      quantity: {
+        type: Number,
+        default: 1,
+        min: 1
+      }
     }
   ],
+
   totalPrice: {
     type: Number,
     required: true
   },
+
   status: {
     type: String,
-    enum: ["pending", "shipped", "delivered", "cancelled"],
-    default: "pending"
+    enum: ["pending", "shipped", "delivered", "order successful"],
+    default: "order successful"
   },
+
   date: {
     type: Date,
     default: Date.now
@@ -64,3 +87,9 @@ const orderSchema = new mongoose.Schema({
 });
 
 module.exports = mongoose.model("Order", orderSchema); */
+
+
+
+
+
+
